@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOTICIAS VERDIBLANCAS</title>
+
+    <style>
+       
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101510;
+    color: white;
+}
+
+/* ENCABEZADO CON FOTO */
+header {
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.85)),
+        url("imagenes/hinchada.jpg") center 45% / cover;
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+    border-bottom: 4px solid #b7f000;
+}
+
+header h1 {
+    font-size: 42px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* MENU */
+nav {
+    background: #050805;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #087c43;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: #b7f000;
+}
+
+/* CONTENIDO */
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+/* TARJETAS */
+.noticia {
+    background: #1a241c;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 8px;
+    border-left: 5px solid #087c43;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+.noticia:hover {
+    transform: translateY(-4px);
+    border-left-color: #b7f000;
+}
+
+.noticia h2 {
+    color: #b7f000;
+}
+
+/* PIE DE PAGINA */
+footer {
+    background: #050805;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-top: 3px solid #087c43;
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    header {
+        padding: 45px 15px;
+    }
+
+    header h1 {
+        font-size: 27px;
+        letter-spacing: 1px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    nav {
+        padding: 12px 5px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px 5px;
+        font-size: 12px;
+    }
+
+    main {
+        width: auto;
+        margin: 15px auto;
+        padding: 10px;
+    }
+
+    #noticias {
+        padding: 20px 5px;
+    }
+
+    #noticias > h1 {
+        font-size: 22px;
+    }
+
+    .noticias-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .noticia {
+        padding-bottom: 15px;
+    }
+
+    .noticia img {
+        height: 200px;
+    }
+
+    .noticia h2 {
+        font-size: 18px;
+    }
+
+    .leer-btn {
+        width: calc(100% - 36px);
+        padding: 13px;
+    }
+
+    footer {
+        font-size: 13px;
+    }
+}
+
+
+
+#noticias {
+    padding: 35px 5%;
+}
+
+#noticias > h1 {
+    color: #baff00;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.noticias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.noticia {
+    background: #151515;
+    border: 1px solid #294b29;
+    border-radius: 12px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    transition: transform .3s, border-color .3s;
+}
+
+.noticia:hover {
+    transform: translateY(-6px);
+    border-color: #baff00;
+}
+
+.noticia img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.noticia h2,
+.noticia p,
+.noticia .etiqueta {
+    margin-left: 18px;
+    margin-right: 18px;
+}
+
+.noticia h2 {
+    color: white;
+    font-size: 19px;
+}
+
+.noticia p {
+    color: #bbb;
+}
+
+.etiqueta {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 5px 10px;
+    background: #245b29;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.etiqueta.rumor {
+    background: #8b6500;
+}
+
+.contenido-extra {
+    color: #ddd;
+    margin: 0 18px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height .5s ease, opacity .4s ease, margin .4s ease;
+}
+
+.noticia.abierta .contenido-extra {
+    max-height: 250px;
+    opacity: 1;
+    margin-top: 15px;
+}
+
+.leer-btn {
+    margin: 18px;
+    padding: 10px 18px;
+    background: #baff00;
+    color: #111;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.leer-btn:hover {
+    background: white;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>NOTICIAS VERDIBLANCAS</h1>
+        <p>La actualidad del Deportivo Cali</p>
+    </header>
+
+<nav>
+    <a href="#noticias">Noticias</a>
+    <a href="#fichajes">Fichajes</a>
+    <a href="#comunicados">Comunicados</a>
+    <a href="#historia">Historia Verdiblanca</a>
+</nav>
+
+    <main>
+
+       
+<section id="noticias">
+    <h1>ÚLTIMAS NOTICIAS VERDIBLANCAS</h1>
+
+    <div class="noticias-grid">
+
+        <article class="noticia">
+            <img src="imagenes/sudamericana.jpg" alt="Estadio Pascual Guerrero">
+            <span class="etiqueta oficial">ACTUALIDAD</span>
+            <h2>¡EL GLORIOSO VUELVE AL CONTINENTE!</h2>
+            <p>El Deportivo Cali se prepara para su participación internacional.</p>
+            <div class="contenido-extra">
+                La clasificación a la Copa Sudamericana 2027 representa un nuevo reto para el equipo verdiblanco y una ilusión para toda su hinchada.
+            </div>
+            <button class="leer-btn">LEER NOTICIA</button>
+        </article>
+
+        <article class="noticia">
+            <img src="imagenes/pascual.jpg" alt="Estadio Pascual Guerrero">
+            <span class="etiqueta">ESTADIO</span>
+            <h2>¿EL PASCUAl SERÁ LA CASA DEL CALI EN MARZO?</h2>
+            <p>Las obras de gramilla en Palmaseca generan expectativa.</p>
+            <div class="contenido-extra">
+                Se habla de trabajos en la gramilla de Palmaseca y de la posibilidad de disputar partidos como local en el Pascual Guerrero durante marzo de 2027. Falta confirmación oficial.
+            </div>
+            <button class="leer-btn">LEER NOTICIA</button>
+        </article>
+
+        <article class="noticia">
+            <img src="imagenes/haroldpreciado.jpg" alt="Harold Preciado">
+            <span class="etiqueta rumor">RUMOR DE MERCADO</span>
+            <h2>¡HAROLD PRECIADO, EL SUEÑO VERDIBLANCO!</h2>
+            <p>El delantero suena como posible refuerzo para 2027.</p>
+            <div class="contenido-extra">
+                El nombre de Harold Preciado despierta ilusión entre los hinchas. Por ahora no existe confirmación oficial de su regreso. La fe verdiblanca está al 99%.
+            </div>
+            <button class="leer-btn">LEER NOTICIA</button>
+        </article>
+
+        <article class="noticia">
+            <img src="imagenes/dudamel.jpg" alt="Rafael Dudamel">
+            <span class="etiqueta oficial">DESPEDIDA</span>
+            <h2>¡DUDAMEL SE VA Y LA HINCHADA REACCIONA!</h2>
+            <p>Su salida deja diferentes opiniones entre los aficionados.</p>
+            <div class="contenido-extra">
+                La salida de Rafael Dudamel marca el cierre de su segunda etapa en el Deportivo Cali. Algunos hinchas agradecen su trabajo, mientras otros expresan su inconformidad con la decisión.
+            </div>
+            <button class="leer-btn">LEER NOTICIA</button>
+        </article>
+
+        <article class="noticia">
+            <img src="imagenes/hinchada-america.jpg" alt="Hinchada del América">
+            <span class="etiqueta">HINCHADA</span>
+            <h2>¡EL PASCUAl TAMBIÉN HA GRITADO GOLES VERDIBLANCOS!</h2>
+            <p>Una imagen de la rivalidad futbolera en Cali.</p>
+            <div class="contenido-extra">
+                El Pascual Guerrero también ha sido escenario de partidos del Deportivo Cali. La rivalidad entre las hinchadas hace parte de la historia futbolera de la ciudad.
+            </div>
+            <button class="leer-btn">LEER NOTICIA</button>
+        </article>
+
+        <article class="noticia">
+            <img src="imagenes/titi-rodriguez.jpg" alt="Tití Rodríguez">
+            <span class="etiqueta rumor">RUMOR DE MERCADO</span>
+            <h2>¿TITÍ RODRÍGUEZ SEGUIRÁ VESTIDO DE VERDE?</h2>
+            <p>Su futuro vuelve a generar expectativa.</p>
+            <div class="contenido-extra">
+                Tití Rodríguez aparece entre los nombres relacionados con el Deportivo Cali para 2027. Se ha hablado de nuevas gestiones con Junior, pero todavía no hay confirmación de un acuerdo.
+            </div>
+            <button class="leer-btn">LEER NOTICIA</button>
+        </article>
+
+    </div>
+</section>
+
+
+        <section id="fichajes">
+            <div class="noticia">
+                <h2>Mercado de fichajes</h2>
+                <p>Próximamente: altas, bajas y rumores
+                del mercado verdiblanco.</p>
+            </div>
+        </section>
+
+        <section id="comunicados">
+            <div class="noticia">
+                <h2>Comunicados oficiales</h2>
+                <p>Información institucional del Deportivo Cali.</p>
+            </div>
+        </section>
+<section id="historia">
+    <div class="noticia">
+        <h2>Historia Verdiblanca</h2>
+
+        <h3>Un legado que nunca termina</h3>
+
+        <p>
+            Aquí conoceremos la historia del Deportivo Cali,
+            sus grandes jugadores, títulos, leyendas
+            y momentos inolvidables.
+        </p>
+
+        <h3>Los títulos</h3>
+        <p>Un recorrido por las conquistas del equipo.</p>
+
+        <h3>Las leyendas</h3>
+        <p>Los jugadores que dejaron huella en el club.</p>
+
+        <h3>La hinchada</h3>
+        <p>La pasión de una afición que acompaña al equipo.</p>
+    </div>
+</section>
+    </main>
+
+    <footer>
+        <p>Cali Verdiblanco - 2026</p>
+        <p>Un sentimiento que nunca termina.</p>
+    </footer>
+
+<script>
+document.querySelectorAll(".leer-btn").forEach(boton => {
+    boton.addEventListener("click", () => {
+        const noticia = boton.closest(".noticia");
+        noticia.classList.toggle("abierta");
+
+        boton.textContent = noticia.classList.contains("abierta")
+            ? "LEER MENOS"
+            : "LEER NOTICIA";
+    });
+});
+</script>
+
+</body>
+</html>
+

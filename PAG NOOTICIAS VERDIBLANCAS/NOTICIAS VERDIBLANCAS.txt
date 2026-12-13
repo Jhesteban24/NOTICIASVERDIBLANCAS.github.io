@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOTICIAS VERDIBLANCAS</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+
+        header {
+            background: #006b3c;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        nav {
+            background: #004d2b;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 15px;
+        }
+
+        .noticia {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .noticia h2 {
+            color: #006b3c;
+        }
+
+        footer {
+            background: #004d2b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>NOTICIAS VERDIBLANCAS</h1>
+        <p>La actualidad del Deportivo Cali</p>
+    </header>
+
+    <nav>
+        <a href="#noticias">Noticias</a>
+        <a href="#fichajes">Fichajes</a>
+        <a href="#comunicados">Comunicados</a>
+    </nav>
+
+    <main>
+
+        <section id="noticias">
+            <div class="noticia">
+                <h2>Noticias del Deportivo Cali</h2>
+                <p>Bienvenidos al portal de noticias
+                del equipo más glorioso del Valle.</p>
+            </div>
+        </section>
+
+        <section id="fichajes">
+            <div class="noticia">
+                <h2>Mercado de fichajes</h2>
+                <p>Próximamente: altas, bajas y rumores
+                del mercado verdiblanco.</p>
+            </div>
+        </section>
+
+        <section id="comunicados">
+            <div class="noticia">
+                <h2>Comunicados oficiales</h2>
+                <p>Información institucional del Deportivo Cali.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Cali Verdiblanco - 2026</p>
+        <p>Un sentimiento que nunca termina.</p>
+    </footer>
+
+</body>
+</html>
+
